@@ -1,0 +1,277 @@
+(() => {
+  const S = window.SITE, main = document.getElementById('main');
+  /* ───── taal: Nederlands, Spaans of Engels ───── */
+  const TALEN = window.TALEN;
+  let L = 'nl';
+  try { L = localStorage.getItem('taal') || ''; } catch (e) { L = ''; }
+  if (!TALEN[L]) { const n = (navigator.language || 'nl').slice(0, 2).toLowerCase(); L = n === 'es' ? 'es' : n === 'nl' ? 'nl' : 'en'; }
+  let T = TALEN[L];
+  const sub = g => L === 'nl' ? g.titel[1] : L === 'en' ? (T.titels[g.slug] || '') : '';            // ondertitel bij een gedicht
+  const noot = g => L === 'nl' ? g.noot : T.noot[g.slug];
+  const hfd = d => T.hoofdstuk[d] || d;
+  const werkTitel = t => t.titel.replace(/^Tekening /, T.tekening).replace(/^Werk in kleur /, T.kleurwerk);
+  const metNL = () => L !== 'es';
+  // Engelse werkvertaling (AI), zelfde strofen en regels als het origineel
+  const enCache = {};
+  const enRegels = g => {
+    if (!(g.slug in enCache)) { const t = (window.SITE_EN || {})[g.slug]; enCache[g.slug] = t ? t.trim().split(/\n\s*\n/).map(s => s.split('\n').map(l => l.trim()).map(l => l === '~' ? '' : l)) : null; }
+    return enCache[g.slug];
+  };
+  const tweedeRegel = (g, i, j, nl) => { const e = L === 'en' && enRegels(g); return e ? ((e[i] || [])[j] || '') : nl; };                                                               // Nederlandse vertaling erbij tonen
+  const SPRIG = '<svg viewBox="0 0 200 240" aria-hidden="true"><path d="M100 220c0-60-8-90-30-120M100 220c0-70 12-100 40-135M70 100c-22-6-34-26-30-48 20 2 36 18 30 48zM140 85c4-24 22-38 44-38-2 24-18 40-44 38zM100 150c-14-10-34-10-46 0M100 170c12-12 30-14 44-6M96 60c-8-18-2-36 12-46 10 16 6 34-12 46z"/></svg>';
+
+  // klein hulpje om elementen te maken; tekst wordt altijd veilig als tekst gezet
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
+    return el;
+  }
+  const label = t => h('span', { class: 'label' }, t);
+  function plate(src, alt, empty, cls) {
+    const p = h('div', { class: 'plate ' + (cls || '') });
+    if (src) { p.append(h('img', { src, alt: alt || '', loading: 'lazy' })); if (/\.webp$/.test(src)) p.classList.add('lijn'); }
+    else { p.innerHTML = SPRIG; p.append(label(empty || '')); }
+    return p;
+  }
+  const head = (kicker, title, sub) => h('div', { class: 'pagehead' }, label(kicker), h('h1', {}, title), sub && h('p', {}, sub));
+  const poemBySlug = s => S.gedichten.find(g => g.slug === s);
+  // kamers die nog leeg zijn (voordrachten, films) verschijnen vanzelf zodra er materiaal is ingevuld
+  const heeftVoordracht = S.voordrachten.some(v => v.src || v.youtube), heeftFilm = S.gedichten.some(g => g.film);
+
+  /* ───── pagina's ───── */
+  function home() {
+    const m = S.motto, hero = S.tekeningen[0];
+    return h('div', {},
+      h('section', { class: 'hero' },
+        h('div', {}, label(T.kicker),
+          h('h1', { class: 'serif' }, S.naam),
+          h('p', { class: 'lede serif' }, T.ondertitel),
+          h('a', { class: 'btn', href: '#/gedichten' }, T.lees)),
+        plate(hero && hero.src, T.tekeningVan + S.naam)),
+      h('section', { class: 'featured' }, label(T.uit + poemBySlug(m.slug).titel[0]),
+        h('blockquote', { class: 'serif', lang: 'es' }, m.o.replace(/ \/ /g, '\n'), metNL() && h('i', { lang: T.html }, (T.motto || m.nl).replace(/ \/ /g, '\n'))),
+        h('a', { href: '#/gedicht/' + m.slug }, T.heleGedicht),
+        h('p', { class: 'mottocredit' }, T.mottoCredit)),
+      h('section', { class: 'rooms' },
+        room('a', T.schrijftafel, T.gedichten, T.gedichtenKamer(S.gedichten.length), '#/gedichten'),
+        room('b', T.gang, T.verhaal, T.verhaalKamer, '#/verhaal'),
+        room('c', T.atelier, T.beeldend, T.beeldendKamer(S.schilderijen.length, S.tekeningen.length), '#/tekeningen'),
+        heeftVoordracht && room('d', T.podium, T.voordrachten, T.voordrachtenSub, '#/voordrachten'),
+        heeftFilm && room('e', T.droom, T.verbeeld, T.verbeeldKamer, '#/verbeeld')));
+  }
+  const room = (c, k, t, p, href) => h('a', { class: 'room ' + c, href }, label(k), h('div', {}, h('h3', {}, t), h('p', {}, p)));
+
+  function gedichten() {
+    return h('div', { class: 'page' },
+      head(T.schrijftafel, T.gedichten, T.gedichtenSub),
+      h('p', { class: 'vertaler' }, T.vertalerBlok),
+      T.enNoot && h('p', { class: 'hint taalnoot' }, T.enNoot),
+      S.hoofdstukken.map(d => {
+        const lijst = S.gedichten.filter(g => g.deel === d);
+        return lijst.length && h('section', { class: 'deel' }, h('h2', {}, hfd(d)),
+          h('div', { class: 'index' }, lijst.map(g =>
+            h('a', { href: '#/gedicht/' + g.slug },
+              label(String(S.gedichten.indexOf(g) + 1).padStart(2, '0')),
+              h('span', { class: 't' }, g.titel[0]),
+              h('span', { class: 'n' }, sub(g)),
+              h('span', { class: 'marks' }, g.verhaal && h('span', { class: 'mark' }, T.mVerhaal), g.audio && h('span', { class: 'mark' }, T.mStem), g.film && h('span', { class: 'mark' }, T.mFilm))))));
+      }),
+      h('p', { class: 'credit' }, T.vertalingUit));
+  }
+
+  function gedicht(slug) {
+    const g = poemBySlug(slug);
+    if (!g) return h('div', { class: 'page' }, head(T.nietGevonden, T.bestaatNiet), h('a', { class: 'btn', href: '#/gedichten' }, T.alle));
+    const i = S.gedichten.indexOf(g), prev = S.gedichten[i - 1], next = S.gedichten[i + 1];
+    const body = h('div', {});
+    const tabs = { lezen: T.tLezen, ...(g.verhaal ? { verhaal: T.tErachter } : {}), ...(g.audio ? { luisteren: T.tLuisteren } : {}), ...(g.handschrift ? { handschrift: T.tHandschrift } : {}) };
+    const pills = {};
+    const show = key => {
+      for (const k in pills) pills[k].classList.toggle('on', k === key), pills[k].setAttribute('aria-pressed', k === key);
+      body.replaceChildren(key === 'lezen' ? lezen(g) : key === 'verhaal' ? erachter(g) : key === 'luisteren' ? luisteren(g) : handschrift(g));
+    };
+    const layerBar = h('div', { class: 'layers' },
+      Object.entries(tabs).map(([k, t]) => pills[k] = h('button', { class: 'pill', onclick: () => show(k) }, t)),
+      h('button', { class: 'pill night', onclick: () => film(g) }, g.film ? T.tFilm : T.tRegel));
+    show('lezen');
+    return h('div', { class: 'page' },
+      h('div', { class: 'poemhead' },
+        h('div', {}, h('a', { class: 'label', href: '#/gedichten' }, T.terug),
+          h('h1', {}, g.titel[0], sub(g) && h('small', {}, sub(g)))),
+        label([g.bundel && T.bundel(g.bundel), g.jaar].filter(Boolean).join(' · '))),
+      layerBar, body,
+      noot(g) && h('p', { class: 'credit' }, noot(g)),
+      h('p', { class: 'credit' }, T.vertaling),
+      L === 'en' && enRegels(g) && h('p', { class: 'credit ai' }, T.aiCredit),
+      h('nav', { class: 'pn', 'aria-label': T.pnAria },
+        prev && h('a', { href: '#/gedicht/' + prev.slug }, label(T.vorige), h('b', {}, prev.titel[0])),
+        next && h('a', { href: '#/gedicht/' + next.slug }, label(T.volgende), h('b', {}, next.titel[0]))));
+  }
+  function lezen(g) {
+    const en = L === 'en' && enRegels(g), kolom = h('div', {});
+    const bouw = (tweede, view) => {
+      const naam2 = tweede === 'en' ? T.engels : T.nederlands;
+      const verse = h('div', { class: 'verse', 'data-view': view },
+        h('div', { class: 'heads' }, h('span', { class: 'o' }, label(T.spaans)), h('span', { class: 'nl' }, label(naam2))),
+        g.strofen.map((st, i) => h('div', { class: 'stanza' }, st.map(([o, nl], j) =>
+          h('div', { class: 'row' }, h('span', { class: 'o', lang: 'es' }, o), h('span', { class: 'nl', lang: tweede }, tweede === 'en' ? ((en[i] || [])[j] || '') : nl))))));
+      const btns = [['beide', T.naast], ['o', T.spaans], ['nl', naam2]].map(([v, t]) =>
+        h('button', { class: 'pill quiet' + (v === view ? ' on' : ''), onclick: e => {
+          verse.dataset.view = v; btns.forEach(b => b.classList.toggle('on', b === e.currentTarget));
+        } }, t));
+      const wissel = en && h('button', { class: 'pill quiet wissel', onclick: () => bouw(tweede === 'en' ? 'nl' : 'en', verse.dataset.view) }, tweede === 'en' ? T.toonNL : T.toonEN);
+      kolom.replaceChildren(h('div', { class: 'views' }, btns, wissel), verse,
+        tweede === 'en' && h('p', { class: 'hint ainoot' }, T.aiNoot));
+    };
+    bouw(en ? 'en' : 'nl', T.standaardWeergave);
+    return h('div', { class: 'poemgrid' }, kolom,
+      g.tekening && h('aside', { class: 'aside' }, plate(g.tekening, T.tekeningVan + S.naam), h('p', { class: 'hint' }, T.tekeningHand)));
+  }
+  function erachter(g) {
+    const tweede = L === 'nl' ? g.verhaal[1] : L === 'en' ? T.erachter[g.slug] : '';
+    return h('div', { class: 'panel erachter' }, label(T.zijVertelt),
+      h('p', { class: 'serif', lang: 'es' }, g.verhaal[0]), tweede && h('p', { class: 'nl', lang: T.html }, tweede));
+  }
+  function luisteren(g) {
+    return h('div', { class: 'panel' },
+      g.audio ? h('audio', { controls: true, src: g.audio, preload: 'metadata' })
+              : h('p', { class: 'hint' }, T.stemVolgt),
+      g.audio && h('p', { class: 'hint' }, T.zijLeest));
+  }
+  function handschrift(g) {
+    return h('div', { class: 'panel' }, plate(g.handschrift, T.handVan + g.titel[0], T.scan),
+      h('p', { class: 'hint' }, T.handHint));
+  }
+
+  function verhaal() {
+    const hoofdstukken = (T.levensverhaal || S.verhaal).map((c, i) => ({ ...c, foto: S.verhaal[i] && S.verhaal[i].foto }));
+    return h('div', { class: 'page' }, head(T.gang, T.verhaal),
+      hoofdstukken.map(c => h('article', { class: 'chapter' },
+        h('div', { class: 'yr' }, c.jaar),
+        h('div', {}, h('h2', {}, c.titel), h('p', {}, c.tekst)),
+        c.foto && plate(c.foto, c.titel))));
+  }
+
+  function tekeningen() {
+    const ratios = ['4/5', '1/1', '3/4', '5/4', '4/5', '2/3'];
+    const zaal = (lijst, cls, cap) => h('div', { class: 'gallery ' + cls }, lijst.map(t =>
+      h('button', { onclick: () => lightbox(t), 'aria-label': T.bekijk + werkTitel(t) }, plate(t.src, werkTitel(t)), cap && h('span', { class: 'cap' }, t.titel))));
+    return h('div', { class: 'page' }, head(T.atelier, T.beeldend, T.klik),
+      h('section', { class: 'deel' }, h('h2', {}, T.schilderijen), zaal(S.schilderijen, 'schilderijen', true)),
+      h('section', { class: 'deel' }, h('h2', {}, T.tekeningen),
+        h('p', { class: 'hint' }, T.lijnHint), zaal(S.tekeningen, 'lijnen', false)));
+  }
+  function lightbox(t) {
+    const lb = document.getElementById('lightbox'), close = () => { lb.hidden = true; lb.replaceChildren(); };
+    lb.replaceChildren(h('button', { class: 'x', onclick: close }, T.sluiten),
+      h('figure', {}, t.src ? h('img', { src: t.src, alt: werkTitel(t) }) : plate('', ''),
+        h('figcaption', {}, t.lijn ? '' : [t.titel, t.techniek, t.jaar].filter(Boolean).join(' — '))));
+    lb.onclick = e => { if (e.target === lb) close(); };
+    lb.hidden = false; lb.querySelector('.x').focus();
+  }
+
+  function voordrachten() {
+    return h('div', { class: 'page' }, head(T.podium, T.voordrachten, T.voordrachtenSub),
+      h('div', { class: 'videos' }, S.voordrachten.filter(v => v.src || v.youtube).map(v => h('div', {},
+        h('div', { class: 'frame' },
+          v.youtube ? h('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.youtube), title: v.titel, allowfullscreen: true, loading: 'lazy' })
+          : v.src ? h('video', { src: v.src, poster: v.poster || null, controls: true, preload: 'metadata' })
+          : h('div', { class: 'empty' })),
+        h('h3', {}, v.titel), label(v.plaats)))));
+  }
+
+  function verbeeld() {
+    return h('div', { class: 'page nightpage' }, head(T.droom, T.verbeeld, T.verbeeldSub),
+      h('div', { class: 'reel' }, S.gedichten.filter(g => g.film).map((g, i) =>
+        h('button', { class: 'g' + (i % 4), onclick: () => film(g) }, h('span', {}, T.mFilm), h('b', {}, g.titel[0])))));
+  }
+
+  /* ───── filmmodus: het gedicht regel voor regel over beeld ───── */
+  let filmRun = 0, lastFocus = null;
+  const F = { box: document.getElementById('film'), video: document.getElementById('filmvideo'), lines: document.getElementById('filmlines') };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function film(g) {
+    const run = ++filmRun, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    lastFocus = document.activeElement;
+    F.box.classList.toggle('hasvideo', !!g.film);
+    if (g.film) { F.video.src = g.film; F.video.play().catch(() => {}); } else F.video.removeAttribute('src');
+    document.getElementById('filmtitle').textContent = [g.titel[0], sub(g)].filter(Boolean).join(' — ');
+    document.getElementById('filmnote').textContent = g.film ? T.filmAI : '';
+    F.lines.replaceChildren(); F.box.hidden = false; document.body.style.overflow = 'hidden';
+    document.getElementById('filmclose').focus();
+    await wait(calm ? 0 : 1400);
+    for (const st of g.strofen) {
+      if (run !== filmRun) return;
+      F.lines.classList.remove('out'); F.lines.replaceChildren();
+      const si = g.strofen.indexOf(st);
+      for (const [j, [o, nl]] of st.entries()) {
+        if (run !== filmRun) return;
+        F.lines.append(h('p', { lang: 'es' }, o, metNL() && h('i', { lang: T.html }, tweedeRegel(g, si, j, nl))));
+        await wait(calm ? 2200 : 3000);
+      }
+      await wait(1800);
+      if (run !== filmRun) return;
+      if (st !== g.strofen[g.strofen.length - 1]) { F.lines.classList.add('out'); await wait(1100); }
+    }
+  }
+  function closeFilm() {
+    if (F.box.hidden) return;
+    filmRun++; F.box.hidden = true; F.video.pause(); F.video.removeAttribute('src'); F.video.load();
+    document.body.style.overflow = ''; if (lastFocus) lastFocus.focus();
+  }
+  document.getElementById('filmclose').onclick = closeFilm;
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    closeFilm(); const lb = document.getElementById('lightbox'); if (!lb.hidden) { lb.hidden = true; lb.replaceChildren(); }
+  });
+
+  /* ───── router ───── */
+  const routes = { '': home, gedichten, verhaal, tekeningen, ...(heeftVoordracht ? { voordrachten } : {}), ...(heeftFilm ? { verbeeld } : {}) };
+  document.querySelectorAll('.top nav a').forEach(l => { if (!(l.getAttribute('href').slice(2) in routes)) l.remove(); });
+  function render() {
+    closeFilm();
+    const lb = document.getElementById('lightbox'); lb.hidden = true; lb.replaceChildren();
+    const [, a = '', b] = location.hash.replace(/^#/, '').split('/');
+    const view = a === 'gedicht' ? gedicht(decodeURIComponent(b || '')) : (routes[a] || home)();
+    main.replaceChildren(view);
+    const section = a === 'gedicht' ? 'gedichten' : a;
+    document.querySelectorAll('.top nav a').forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#/' + section));
+    const titles = { gedichten: T.gedichten, verhaal: T.verhaal, tekeningen: T.beeldend, voordrachten: T.voordrachten, verbeeld: T.verbeeld };
+    const g = a === 'gedicht' && poemBySlug(b);
+    document.title = [g ? g.titel[0] : titles[a], S.naam].filter(Boolean).join(' — ') + (g || titles[a] ? '' : ' — ' + T.titelStart);
+    scrollTo(0, 0);
+  }
+  /* vaste teksten buiten de pagina's: menu, voet, knoppen */
+  const navTekst = { gedichten: 'gedichten', verhaal: 'verhaal', tekeningen: 'beeldend', voordrachten: 'voordrachten', verbeeld: 'verbeeld' };
+  function vast() {
+    document.documentElement.lang = T.html;
+    document.querySelectorAll('.top nav a').forEach(l => { l.textContent = T[navTekst[l.getAttribute('href').slice(2)]]; });
+    document.querySelector('.top nav').setAttribute('aria-label', T.menuAria);
+    document.querySelector('.skip').textContent = T.skip;
+    document.getElementById('foottext').textContent = T.voet;
+    document.getElementById('footvert').textContent = T.voetVertaler;
+    document.getElementById('filmclose').textContent = T.sluiten;
+    document.getElementById('filmclose').setAttribute('aria-label', T.sluitenAria);
+    document.getElementById('film').setAttribute('aria-label', T.filmAria);
+    const box = document.getElementById('langs'); box.setAttribute('aria-label', T.taalAria);
+    box.replaceChildren(...Object.entries(TALEN).map(([k, v]) =>
+      h('button', { class: k === L ? 'on' : '', lang: v.html, title: v.naamTaal, 'aria-pressed': k === L, onclick: () => kies(k) }, v.kort)));
+  }
+  function kies(k) {
+    L = k; T = TALEN[k];
+    try { localStorage.setItem('taal', k); } catch (e) {}
+    const y = scrollY; vast(); render(); scrollTo(0, y);
+  }
+  document.getElementById('brand').textContent = S.naam;
+  document.getElementById('footname').textContent = '© ' + S.naam;
+  vast();
+  addEventListener('hashchange', render);
+  addEventListener('scroll', () => document.querySelector('.top').classList.toggle('scrolled', scrollY > 8), { passive: true });
+  render();
+})();
