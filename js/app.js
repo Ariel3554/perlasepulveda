@@ -40,6 +40,7 @@
     return p;
   }
   const head = (kicker, title, sub) => h('div', { class: 'pagehead' }, kicker && label(kicker), h('h1', {}, title), sub && h('p', {}, sub));
+  const cursief = s => s.split('*').map((d, i) => i % 2 ? h('i', {}, d) : d); // *titel* wordt cursief
   const poemBySlug = s => S.gedichten.find(g => g.slug === s);
   // kamers die nog leeg zijn (voordrachten, films) verschijnen vanzelf zodra er materiaal is ingevuld
   const heeftVoordracht = S.voordrachten.some(v => v.src || v.youtube), heeftFilm = S.gedichten.some(g => g.film);
@@ -176,8 +177,8 @@
           h('div', { class: 'portret-foto', onclick: e => matchMedia('(hover: none)').matches && e.currentTarget.classList.toggle('kleur') },
             h('img', { src: S.portret, alt: T.portretVan + S.naam, width: 1080, height: 1443 }),
             S.portretKleur && h('img', { src: S.portretKleur, alt: '', 'aria-hidden': 'true', width: 1080, height: 1443 })),
-          h('figcaption', { class: 'hint' }, T.portretBij)),
-        h('p', {}, T.biografie)));
+          h('figcaption', { class: 'hint' }, cursief(T.portretBij))),
+        h('p', {}, cursief(T.biografie))));
   }
 
 
