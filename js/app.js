@@ -173,7 +173,9 @@
     return h('div', { class: 'page' }, head(null, T.verhaal),
       h('div', { class: 'bio' },
         S.portret && h('figure', { class: 'portret' },
-          h('img', { src: S.portret, alt: T.portretVan + S.naam, width: 1080, height: 1443 }),
+          h('div', { class: 'portret-foto', onclick: e => matchMedia('(hover: none)').matches && e.currentTarget.classList.toggle('kleur') },
+            h('img', { src: S.portret, alt: T.portretVan + S.naam, width: 1080, height: 1443 }),
+            S.portretKleur && h('img', { src: S.portretKleur, alt: '', 'aria-hidden': 'true', width: 1080, height: 1443 })),
           h('figcaption', { class: 'hint' }, T.portretBij)),
         h('p', {}, T.biografie)));
   }

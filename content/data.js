@@ -490,6 +490,7 @@ van eeuwig gedicht` }),
 
     /* Concept op basis van wat zij zelf in haar gedichten en toelichtingen vertelt. Nog door haar na te lopen. */
     portret: 'media/portret-perla-recht.webp',
+    portretKleur: 'media/portret-perla-recht-kleur.webp',
 
     schilderijen: [
       ['azul', 'Azul'], ['banco-1', 'Banco 1'], ['banco-2', 'Banco 2'], ['banco-3', 'Banco 3'], ['banco-4', 'Banco 4'],
