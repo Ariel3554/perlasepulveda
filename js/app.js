@@ -126,8 +126,8 @@
           verse.dataset.view = v; btns.forEach(b => b.classList.toggle('on', b === e.currentTarget));
         } }, t));
       const wissel = en && h('button', { class: 'pill quiet wissel', onclick: () => bouw(tweede === 'en' ? 'nl' : 'en', verse.dataset.view) }, tweede === 'en' ? T.toonNL : T.toonEN);
-      kolom.replaceChildren(h('div', { class: 'views' }, btns, wissel), verse,
-        tweede === 'en' && h('p', { class: 'hint ainoot' }, T.aiNoot));
+      kolom.replaceChildren(...[h('div', { class: 'views' }, btns, wissel), verse,
+        tweede === 'en' && h('p', { class: 'hint ainoot' }, T.aiNoot)].filter(Boolean));
     };
     bouw(en ? 'en' : 'nl', T.standaardWeergave);
     return h('div', { class: 'poemgrid' }, kolom,
