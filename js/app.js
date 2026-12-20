@@ -89,7 +89,7 @@
 
   function gedichten() {
     return h('div', { class: 'page' },
-      head(null, T.gedichten, T.gedichtenSub),
+      head(null, T.gedichten),
       h('p', { class: 'vertaler' }, T.vertalerBlok),
       T.enNoot && h('p', { class: 'hint taalnoot' }, T.enNoot),
       S.boeken.map(b => h('a', { class: 'boekkaart', href: '#/boek/' + b.slug },
