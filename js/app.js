@@ -39,7 +39,7 @@
     else { p.innerHTML = SPRIG; p.append(label(empty || '')); }
     return p;
   }
-  const head = (kicker, title, sub) => h('div', { class: 'pagehead' }, label(kicker), h('h1', {}, title), sub && h('p', {}, sub));
+  const head = (kicker, title, sub) => h('div', { class: 'pagehead' }, kicker && label(kicker), h('h1', {}, title), sub && h('p', {}, sub));
   const poemBySlug = s => S.gedichten.find(g => g.slug === s);
   // kamers die nog leeg zijn (voordrachten, films) verschijnen vanzelf zodra er materiaal is ingevuld
   const heeftVoordracht = S.voordrachten.some(v => v.src || v.youtube), heeftFilm = S.gedichten.some(g => g.film);
@@ -59,13 +59,13 @@
         h('a', { href: '#/gedicht/' + m.slug }, T.heleGedicht),
         h('p', { class: 'mottocredit' }, T.mottoCredit)),
       h('section', { class: 'rooms' },
-        room('a', T.schrijftafel, T.gedichten, T.gedichtenKamer(S.gedichten.length), '#/gedichten'),
-        room('b', T.gang, T.verhaal, T.verhaalKamer, '#/verhaal'),
-        room('c', T.atelier, T.beeldend, T.beeldendKamer(S.schilderijen.length, S.tekeningen.length), '#/tekeningen'),
+        room('a', null, T.gedichten, T.gedichtenKamer(S.gedichten.length), '#/gedichten'),
+        room('b', null, T.verhaal, T.verhaalKamer, '#/verhaal'),
+        room('c', null, T.beeldend, T.beeldendKamer(S.schilderijen.length, S.tekeningen.length), '#/tekeningen'),
         heeftVoordracht && room('d', T.podium, T.voordrachten, T.voordrachtenSub, '#/voordrachten'),
         heeftFilm && room('e', T.droom, T.verbeeld, T.verbeeldKamer, '#/verbeeld')));
   }
-  const room = (c, k, t, p, href) => h('a', { class: 'room ' + c, href }, label(k), h('div', {}, h('h3', {}, t), h('p', {}, p)));
+  const room = (c, k, t, p, href) => h('a', { class: 'room ' + c, href }, k && label(k), h('div', {}, h('h3', {}, t), h('p', {}, p)));
 
   const regel = (g, nr, href) => h('a', { href },
     label(String(nr).padStart(2, '0')),
@@ -88,7 +88,7 @@
 
   function gedichten() {
     return h('div', { class: 'page' },
-      head(T.schrijftafel, T.gedichten, T.gedichtenSub),
+      head(null, T.gedichten, T.gedichtenSub),
       h('p', { class: 'vertaler' }, T.vertalerBlok),
       T.enNoot && h('p', { class: 'hint taalnoot' }, T.enNoot),
       S.boeken.map(b => h('a', { class: 'boekkaart', href: '#/boek/' + b.slug },
@@ -170,22 +170,20 @@
   }
 
   function verhaal() {
-    const hoofdstukken = (T.levensverhaal || S.verhaal).map((c, i) => ({ ...c, foto: S.verhaal[i] && S.verhaal[i].foto }));
-    return h('div', { class: 'page' }, head(T.gang, T.verhaal),
-      S.portret && h('figure', { class: 'portret' },
-        h('img', { src: S.portret, alt: T.portretVan + S.naam, width: 1080, height: 1443 }),
-        h('figcaption', { class: 'hint' }, T.portretBij)),
-      hoofdstukken.map(c => h('article', { class: 'chapter' },
-        h('div', { class: 'yr' }, c.jaar),
-        h('div', {}, h('h2', {}, c.titel), h('p', {}, c.tekst)),
-        c.foto && plate(c.foto, c.titel))));
+    return h('div', { class: 'page' }, head(null, T.verhaal),
+      h('div', { class: 'bio' },
+        S.portret && h('figure', { class: 'portret' },
+          h('img', { src: S.portret, alt: T.portretVan + S.naam, width: 1080, height: 1443 }),
+          h('figcaption', { class: 'hint' }, T.portretBij)),
+        h('p', {}, T.biografie)));
   }
+
 
   function tekeningen() {
     const ratios = ['4/5', '1/1', '3/4', '5/4', '4/5', '2/3'];
     const zaal = (lijst, cls, cap) => h('div', { class: 'gallery ' + cls }, lijst.map(t =>
       h('button', { onclick: () => lightbox(t), 'aria-label': T.bekijk + werkTitel(t) }, plate(t.src, werkTitel(t)), cap && h('span', { class: 'cap' }, t.titel))));
-    return h('div', { class: 'page' }, head(T.atelier, T.beeldend, T.klik),
+    return h('div', { class: 'page' }, head(null, T.beeldend, T.klik),
       h('section', { class: 'deel' }, h('h2', {}, T.schilderijen), zaal(S.schilderijen, 'schilderijen', true)),
       h('section', { class: 'deel' }, h('h2', {}, T.tekeningen),
         h('p', { class: 'hint' }, T.lijnHint), zaal(S.tekeningen, 'lijnen', false)));
@@ -277,7 +275,6 @@
     document.querySelectorAll('.top nav a').forEach(l => { l.textContent = T[navTekst[l.getAttribute('href').slice(2)]]; });
     document.querySelector('.top nav').setAttribute('aria-label', T.menuAria);
     document.querySelector('.skip').textContent = T.skip;
-    document.getElementById('foottext').textContent = T.voet;
     document.getElementById('footvert').textContent = T.voetVertaler;
     document.getElementById('filmclose').textContent = T.sluiten;
     document.getElementById('filmclose').setAttribute('aria-label', T.sluitenAria);

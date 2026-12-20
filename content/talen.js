@@ -14,6 +14,7 @@
     podium: 'Het podium', voordrachten: 'Voordrachten', voordrachtenSub: 'Zij leest zelf voor.',
     droom: 'De droomkamer', verbeeld: 'Verbeeld', verbeeldKamer: 'Gedichten als film.',
     verbeeldSub: 'Gedichten als korte film. De beelden zijn met AI gemaakt; de woorden en de stem zijn van haar.',
+    biografie: 'Perla Sepúlveda Urrejola komt uit Chili. In 1976 kwam ze als vluchteling naar Nederland, waar ze schrijft, schildert en tekent. Haar gedichten verschenen in literaire tijdschriften en in de bundels Se descuelgan ideas melodiosas (1988), Insoslayable en Poemas para Lautaro (2003). De laatste twee vertaalde Mariolein Sabarte Belacortu in het Nederlands. In 1993 was ze een van de prijswinnaars van de internationale wedstrijd van Poetry Park in Rotterdam.',
     portretVan: 'Portret van ', portretBij: 'Portret van de omslag van Gedichten voor Lautaro (2003)',
     boek: 'Het boek', boekTerug: '← Gedichten voor Lautaro', boekSub: n => 'Uitgeverij 5≠5, 2003. ' + n + ' gedichten, in de volgorde van het boek.', boekOpen: 'Lees het boek in zijn eigen volgorde', naarBoek: 'Bekijk dit boek',
     gedichtenSub: 'In het Spaans geschreven, in het Nederlands vertaald. Geordend als een leven.',
@@ -31,7 +32,7 @@
     lijnHint: 'Balpen, inkt en stift. Alleen haar lijnen, losgemaakt van het papier.',
     tekening: 'Tekening ', kleurwerk: 'Werk in kleur ', bekijk: 'Bekijk ', sluiten: 'Sluiten ✕', sluitenAria: 'Sluiten',
     filmAI: 'Beeld: AI-verbeelding', filmAria: 'Filmweergave',
-    skip: 'Naar de inhoud', voet: 'Met liefde gemaakt door haar familie', menuAria: 'Hoofdmenu', taalAria: 'Taal',
+    skip: 'Naar de inhoud', menuAria: 'Hoofdmenu', taalAria: 'Taal',
     vertalerBlok: 'De Nederlandse vertalingen zijn van Mariolein Sabarte Belacortu, literair vertaler van Spaanstalige literatuur. Poëzie vertalen is een kunst op zich; deze site bestaat mede dankzij haar werk.',
     voetVertaler: 'Nederlandse vertaling: ' + VERT, mottoCredit: 'Vertaling: ' + VERT,
     bundel: b => b,
@@ -51,6 +52,7 @@
     podium: 'El escenario', voordrachten: 'Lecturas', voordrachtenSub: 'Ella misma lee sus poemas.',
     droom: 'El cuarto de los sueños', verbeeld: 'En imágenes', verbeeldKamer: 'Poemas como película.',
     verbeeldSub: 'Poemas como cortometraje. Las imágenes fueron creadas con IA; las palabras y la voz son de ella.',
+    biografie: 'Perla Sepúlveda Urrejola es de Chile. En 1976 llegó como refugiada a Holanda, donde escribe, pinta y dibuja. Sus poemas han sido publicados en revistas literarias y en los libros Se descuelgan ideas melodiosas (1988), Insoslayable y Poemas para Lautaro (2003). Los dos últimos fueron traducidos al neerlandés por Mariolein Sabarte Belacortu. En 1993 fue una de las premiadas en el concurso internacional Poetry Park en Rotterdam.',
     portretVan: 'Retrato de ', portretBij: 'Retrato de la portada de Poemas para Lautaro (2003)',
     boek: 'El libro', boekTerug: '← Poemas para Lautaro', boekSub: n => 'Editorial 5≠5, 2003. ' + n + ' poemas, en el orden del libro.', boekOpen: 'Leer el libro en su propio orden', naarBoek: 'Ver este libro',
     gedichtenSub: 'Escritos en español, traducidos al neerlandés. Ordenados como una vida.',
@@ -68,7 +70,7 @@
     lijnHint: 'Lápiz pasta, tinta y plumón. Solo sus líneas, separadas del papel.',
     tekening: 'Dibujo ', kleurwerk: 'Obra en color ', bekijk: 'Ver ', sluiten: 'Cerrar ✕', sluitenAria: 'Cerrar',
     filmAI: 'Imagen: creada con IA', filmAria: 'Vista de película',
-    skip: 'Ir al contenido', voet: 'Hecho con amor por su familia', menuAria: 'Menú principal', taalAria: 'Idioma',
+    skip: 'Ir al contenido', menuAria: 'Menú principal', taalAria: 'Idioma',
     vertalerBlok: 'Las traducciones al neerlandés son de Mariolein Sabarte Belacortu, traductora literaria de literatura en lengua española. Traducir poesía es un arte en sí mismo; este sitio existe también gracias a su trabajo.',
     voetVertaler: 'Traducción al neerlandés: ' + VERT, mottoCredit: '',
     bundel: b => b.replace(' / Onontkoombaar', ''),
@@ -76,13 +78,6 @@
     noot: {
       'nada-anunciaba-el-arribo-de-tu-fuego': 'Premiado en el concurso internacional Poetry Park, Rotterdam, 1993. — Violeta Parra, chilena (1917 – 1967): recopiladora infatigable del folklore nacional, intérprete genial y creadora original de músicas y letras.',
     },
-    levensverhaal: [
-      { jaar: 'Yumbel', titel: 'Una infancia en Chile', tekst: 'En sus poemas vuelve a Yumbel y a Chillán: el juego de pisarse las sombras con sus hermanos en marzo, desmalezar viñas, la ronda. Escribe que de niña tartamudeaba, y que todo lo que no dijo se almacenó en «la caja de la memoria».' },
-      { jaar: '1973', titel: 'Santiago, y el avión', tekst: 'Después del golpe militar deja Chile. «Las esquinas tienen miedo», escribe en Santiago 73, y al subir al avión: «estoy equivocada de lugar».' },
-      { jaar: 'Holanda', titel: 'En la nevera del exilio', tekst: 'Llega a la luz y al frío de Holanda. A los encuentros entre chilenos y amigos holandeses los llama «el alma del exilio». Su hijo nace en el exilio.' },
-      { jaar: 'Ámsterdam', titel: 'Palabra e imagen', tekst: 'Escribe dos libros, Insoslayable y Poemas para Lautaro, que Mariolein Sabarte Belacortu traduce al neerlandés. Además pinta y dibuja: pájaros, mujeres de pelo largo, lunas, animales fabulosos.' },
-      { jaar: '2019 – 2022', titel: 'Tiempo tan esperado', tekst: 'En poemas breves y claros escribe sobre Ámsterdam, la música, la guerra en el mundo y sus nietos en Utrecht.' },
-    ],
   };
 
   const en = {
@@ -96,6 +91,7 @@
     podium: 'The stage', voordrachten: 'Readings', voordrachtenSub: 'She reads her own poems.',
     droom: 'The dream room', verbeeld: 'In images', verbeeldKamer: 'Poems as film.',
     verbeeldSub: 'Poems as short films. The images were made with AI; the words and the voice are hers.',
+    biografie: 'Perla Sepúlveda Urrejola is from Chile. In 1976 she came to the Netherlands as a refugee, where she writes, paints and draws. Her poems have appeared in literary magazines and in the collections Se descuelgan ideas melodiosas (1988), Insoslayable and Poemas para Lautaro (2003). The last two were translated into Dutch by Mariolein Sabarte Belacortu. In 1993 she was one of the prizewinners of the international Poetry Park competition in Rotterdam.',
     portretVan: 'Portrait of ', portretBij: 'Portrait from the cover of Poemas para Lautaro (2003)',
     boekTitel: { 'poemas-para-lautaro': 'Poems for Lautaro' }, boek: 'The book', boekTerug: '← Poemas para Lautaro', boekSub: n => 'Published by 5≠5, 2003. ' + n + ' poems, in the order of the book.', boekOpen: 'Read the book in its own order', naarBoek: 'View this book',
     gedichtenSub: 'Written in Spanish, translated into Dutch. Arranged like a life.',
@@ -120,7 +116,7 @@
     lijnHint: 'Ballpoint, ink and felt-tip. Only her lines, lifted from the paper.',
     tekening: 'Drawing ', kleurwerk: 'Work in colour ', bekijk: 'View ', sluiten: 'Close ✕', sluitenAria: 'Close',
     filmAI: 'Image: made with AI', filmAria: 'Film view',
-    skip: 'Skip to content', voet: 'Made with love by her family', menuAria: 'Main menu', taalAria: 'Language',
+    skip: 'Skip to content', menuAria: 'Main menu', taalAria: 'Language',
     bundel: b => b.replace(' / Onontkoombaar', ' (Unavoidable)'),
     hoofdstuk: { 'Opening': 'Opening', 'Chili': 'Chile', 'Ballingschap': 'Exile', 'Moeder': 'Mother', 'Liefde': 'Love', 'Verlies': 'Loss', 'De wereld': 'The world', 'Muziek en woorden': 'Music and words', 'Laat licht': 'Late light', 'Slot': 'Closing' },
     noot: {
@@ -128,13 +124,6 @@
       'aspiraciones-colectivas': 'Boldo: a tree whose leaves have medicinal properties.',
       'nada-anunciaba-el-arribo-de-tu-fuego': 'Awarded in the international Poetry Park competition, Rotterdam, 1993. — Violeta Parra, Chilean (1917 – 1967): tireless collector of the national folklore, brilliant performer and original creator of music and lyrics.',
     },
-    levensverhaal: [
-      { jaar: 'Yumbel', titel: 'A childhood in Chile', tekst: 'In her poems she returns to Yumbel and Chillán: stepping on each other’s shadows with her brothers and sisters in March, weeding the vineyards, the ring song. She writes that as a girl she stuttered, and that everything she did not say was stored in “la caja de la memoria”, the box of memory.' },
-      { jaar: '1973', titel: 'Santiago, and the plane', tekst: 'After the military coup she leaves Chile. “Las esquinas tienen miedo” — the street corners are afraid — she writes in Santiago 73, and on boarding the plane: “estoy equivocada de lugar”, I am in the wrong place.' },
-      { jaar: 'The Netherlands', titel: 'In the icebox of exile', tekst: 'She arrives in the Dutch light and the Dutch cold. The gatherings of Chileans and Dutch friends she calls “el alma del exilio”, the soul of exile. Her son is born in exile.' },
-      { jaar: 'Amsterdam', titel: 'Word and image', tekst: 'She writes two collections, Insoslayable and Poemas para Lautaro, which Mariolein Sabarte Belacortu translates into Dutch. She also paints and draws: birds, women with long hair, moons, fabulous animals.' },
-      { jaar: '2019 – 2022', titel: 'The long-awaited time', tekst: 'In short, clear poems she writes about Amsterdam, music, war in the world and her grandchildren in Utrecht.' },
-    ],
     // Engelse titels, alleen ter oriëntatie
     titels: {
       'escribo': 'I Write', 'el-sol-holandes': 'The Dutch Sun', 'desmalezar-vinas': 'Weeding the Vineyards', 'carmen-demuleo': 'Carmen Demuleo',

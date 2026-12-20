@@ -490,13 +490,6 @@ van eeuwig gedicht` }),
 
     /* Concept op basis van wat zij zelf in haar gedichten en toelichtingen vertelt. Nog door haar na te lopen. */
     portret: 'media/portret-perla-recht.webp',
-    verhaal: [
-      { jaar: 'Yumbel', titel: 'Een kindertijd in Chili', foto: '', tekst: 'In haar gedichten keert ze terug naar Yumbel en Chillán: schaduwtje trappen met haar broers en zusjes in maart, wijngaarden wieden, het kringlied. Ze schrijft dat ze als meisje stotterde, en dat alles wat ze niet zei zich opsloeg in de lade van haar geheugen.' },
-      { jaar: '1973', titel: 'Santiago, en het vliegtuig', foto: '', tekst: 'Na de militaire staatsgreep verlaat ze Chili. "De straathoeken zijn angstig", schrijft ze in Santiago 73, en bij het instappen: "ik ben op de verkeerde plaats".' },
-      { jaar: 'Nederland', titel: 'In de koelkast van de ballingschap', foto: '', tekst: 'Ze komt terecht in het Nederlandse licht en de Nederlandse kou. De bijeenkomsten van Chilenen en Nederlandse vrienden noemt ze "de ziel van de ballingschap". Haar zoon wordt in ballingschap geboren.' },
-      { jaar: 'Amsterdam', titel: 'Woord en beeld', foto: '', tekst: 'Ze schrijft twee bundels, Insoslayable en Poemas para Lautaro, die Mariolein Sabarte Belacortu in het Nederlands vertaalt. Daarnaast schildert en tekent ze: vogels, vrouwen met lang haar, manen, fabeldieren.' },
-      { jaar: '2019 – 2022', titel: 'De langverwachte tijd', foto: '', tekst: 'In korte, heldere gedichten schrijft ze over Amsterdam, muziek, de oorlog in de wereld en haar kleinkinderen in Utrecht.' },
-    ],
 
     schilderijen: [
       ['azul', 'Azul'], ['banco-1', 'Banco 1'], ['banco-2', 'Banco 2'], ['banco-3', 'Banco 3'], ['banco-4', 'Banco 4'],
