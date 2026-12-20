@@ -92,12 +92,7 @@
     biografie: 'Perla Sepúlveda Urrejola is a Chilean poet and visual artist. She came to the Netherlands as a refugee in 1976 and lives in Amsterdam, where she writes, paints and draws. Her poems have appeared in literary magazines and in the books *Se descuelgan ideas melodiosas* (1988), *Insoslayable* and *Poemas para Lautaro* (2003). Mariolein Sabarte Belacortu translated the last two into Dutch. In 1993 she was one of the prizewinners of the Poetry Park international poetry competition in Rotterdam.',
     portretVan: 'Portrait of ', portretBij: 'Portrait from the cover of *Poemas para Lautaro* (2003)',
     boekTitel: { 'poemas-para-lautaro': 'Poems for Lautaro' }, boek: 'The book', boekTerug: '← Poemas para Lautaro', boekSub: n => 'Published by 5≠5, 2003. ' + n + ' poems, in the order of the book.', boekOpen: 'Read the book in its own order', naarBoek: 'View this book',
-    vertalerBlok: 'The Dutch translations are by Mariolein Sabarte Belacortu, literary translator of Spanish-language literature. Translating poetry is an art in itself; this site exists thanks in part to her work.',
-    enNoot: 'The English versions on this site are working translations made with AI (Claude). They follow the Spanish line by line to help you read the original. They are not literary translations and have not been reviewed by a translator.',
-    aiNoot: 'English: working translation made with AI — an aid to reading the Spanish, not a literary translation.',
-    aiCredit: 'English working translation: made with AI (Claude), not reviewed by a translator.',
-    engels: 'English', toonNL: 'Show the Dutch translation', toonEN: 'Show the English working translation',
-    motto: 'because before being voice / the word / was already pollen', mottoCredit: 'English: working translation made with AI',
+    vertalerBlok: 'The Dutch translations are by Mariolein Sabarte Belacortu, literary translator of Spanish-language literature. Translating poetry is an art in itself; this site exists thanks in part to her work.', mottoCredit: 'Dutch translation: ' + VERT,
     voetVertaler: 'Dutch translation: ' + VERT,
     mVerhaal: 'Story', mStem: 'Voice', mFilm: 'Film',
     vertalingUit: 'Dutch translation: ' + VERT, vertaling: 'Dutch translation: ' + VERT,
@@ -121,29 +116,7 @@
       'aspiraciones-colectivas': 'Boldo: a tree whose leaves have medicinal properties.',
       'nada-anunciaba-el-arribo-de-tu-fuego': 'Awarded in the international Poetry Park competition, Rotterdam, 1993. — Violeta Parra, Chilean (1917 – 1967): tireless collector of the national folklore, brilliant performer and original creator of music and lyrics.',
     },
-    // Engelse titels, alleen ter oriëntatie
-    titels: {
-      'escribo': 'I Write', 'el-sol-holandes': 'The Dutch Sun', 'desmalezar-vinas': 'Weeding the Vineyards', 'carmen-demuleo': 'Carmen Demuleo',
-      'ayer': 'Yesterday', 'que-nunca': 'May It Never', 'aspiraciones-colectivas': 'Collective Aspirations', 'santiago-73': 'Santiago 73',
-      'fantasmas': 'Ghosts', 'en-la-nevera-del-exilio': 'In the Icebox of Exile', 'no-logro-concentrarme': 'I Cannot Concentrate',
-      'conservando-calor-para-el-calor': 'Keeping Warmth for the Warmth', 'esbozando-suenos': 'Sketching Dreams', 'ayer-puente-de-hoy': 'Yesterday, Bridge of Today',
-      'vestida-de-campana': 'Dressed as a Bell', 'desde-holanda': 'From Holland', '09-15-hora-de-salida': '09.15, Time of Departure', 'modo-holandes': 'The Dutch Way',
-      'kilos-de-rutina': 'Kilos of Routine', 'el-dia-te-llama-rodeado-de-ninos': 'The Day Calls You, Surrounded by Children', 'al-dejar-nacer-la-vida': 'On Letting Life Be Born',
-      'octubre': 'October', 'polycolour-brillance': 'Polycolour brillance', 'hoy': 'Today', 'azul': 'Blue', 'ahora': 'Now', 'inmensidad-blanda': 'Soft Immensity',
-      'apasionando-al-mundo': 'Impassioning the World', 'cielo-nuestro': 'Our Sky', 'tango-en-el-vondelpark': 'Tango in the Vondelpark', 'inti-y-yo': 'Inti and I',
-      'sol-de-mi-muerte': 'Sun of My Death', 'chillan': 'Chillán (Chile)', 'lloriluz': 'Weeping-light', 'dejan-el-cielo': 'They Leave the Sky', 'tierra-y-cielo': 'Earth and Sky',
-      'pelusa-guri-gamin': 'Street Children', 'transportada': 'Transported', 'las-ideas-galopan': 'Ideas Gallop', 'palabras-en-la-poesia': 'Words in Poetry',
-      'concierto-al-aire-libre': 'Open-Air Concert', 'monologo-en-viena': 'Monologue in Vienna', 'santo-padre': 'Holy Father',
-      'concierto-n-5-emperor': 'Concerto No. 5 ‘Emperor’ – Zimerman', 'musica': 'Music', 'tiempo-tan-esperado': 'The Long-Awaited Time', 'adorno': 'Ornament',
-      'amsterdam': 'Amsterdam', 'atardecer-van-gogh': 'Sunset', 'caminando': 'Walking', 'casa-del-tiempo': 'House of Time', 'el-viaje': 'The Journey', 'ultima-sombra': 'Last Shadow',
-      'expresionismo-en-la-direccion-del-tiempo': 'Expressionism in the Direction of Time', 'cerca-de-todo': 'Close to Everything', 'tormenta': 'Storm', 'apagadas-temperaturas': 'Extinguished Temperatures', 'hiel-y-miel': 'Gall and Honey', 'colores-en-la-cortina': 'Colours in the Curtain', 'bochornos': 'Sultry Heat', 'esta-noche': 'Tonight', 'piedras-del-eden': 'Stones of Eden', 'simplemente-feliz': 'Simply Happy', 'la-ginebra': 'Dutch Gin', 'invierno-masculino': 'Masculine Winter', 'carioca': 'Carioca (Card Game)', 'menu-de-la-bella-durmiente': 'Sleeping Beauty’s Menu, or Omen in a Dream', 'a-menudo': 'Often', 'ninos-con-cantos-aereos': 'Children with Songs of Air', 'juguete-para-el-rincon': 'Toy for the Corner', 'silencio': 'Silence', 'nada-anunciaba-el-arribo-de-tu-fuego': 'Nothing Announced the Arrival of Your Fire',
-    },
     // "Het verhaal erachter": haar eigen toelichting, hier vertaald uit haar Spaans
-    erachter: {
-      'conservando-calor-para-el-calor': 'Among the Chileans we organised social gatherings where we also shared information about what was happening in Chile under the military dictatorship. Much of the news came through the Chile committees or other sources with international information. We considered these meetings very important, because they also made us feel accompanied in an exile that was still only a few years old. Once I went to a meeting on the wrong date. It meant missing the happiness of all of us greeting each other, and our Dutch friends too. Many of us Chileans were living that interesting experience, which made us feel more at home. All of this was the soul of exile.',
-      'vestida-de-campana': 'After making love with my partner, and remembering the passionate kiss that had brought us together, I dreamed that, dressed as a bell, I went out to greet the day with an eternal melody that can only be heard with love.',
-      'las-ideas-galopan': 'In Chile it was the time of the plebiscite, to vote yes or no to the dictatorship. Here in Holland we saw on the news the violence with which demonstrators were repressed, those who called for a no vote and denounced the crimes committed by the dictatorship. The protests were organised nationwide.',
-    },
   };
 
   window.TALEN = { nl, es, en };

@@ -6,18 +6,11 @@
   try { L = localStorage.getItem('taal') || ''; } catch (e) { L = ''; }
   if (!TALEN[L]) { const n = (navigator.language || 'nl').slice(0, 2).toLowerCase(); L = n === 'es' ? 'es' : n === 'nl' ? 'nl' : 'en'; }
   let T = TALEN[L];
-  const sub = g => L === 'nl' ? g.titel[1] : L === 'en' ? (T.titels[g.slug] || '') : '';            // ondertitel bij een gedicht
+  const sub = g => L === 'es' ? '' : g.titel[1];            // ondertitel bij een gedicht
   const noot = g => L === 'nl' ? g.noot : T.noot[g.slug];
   const hfd = d => T.hoofdstuk[d] || d;
   const werkTitel = t => t.titel.replace(/^Tekening /, T.tekening).replace(/^Werk in kleur /, T.kleurwerk);
   const metNL = () => L !== 'es';
-  // Engelse werkvertaling (AI), zelfde strofen en regels als het origineel
-  const enCache = {};
-  const enRegels = g => {
-    if (!(g.slug in enCache)) { const t = (window.SITE_EN || {})[g.slug]; enCache[g.slug] = t ? t.trim().split(/\n\s*\n/).map(s => s.split('\n').map(l => l.trim()).map(l => l === '~' ? '' : l)) : null; }
-    return enCache[g.slug];
-  };
-  const tweedeRegel = (g, i, j, nl) => { const e = L === 'en' && enRegels(g); return e ? ((e[i] || [])[j] || '') : nl; };                                                               // Nederlandse vertaling erbij tonen
   const SPRIG = '<svg viewBox="0 0 200 240" aria-hidden="true"><path d="M100 220c0-60-8-90-30-120M100 220c0-70 12-100 40-135M70 100c-22-6-34-26-30-48 20 2 36 18 30 48zM140 85c4-24 22-38 44-38-2 24-18 40-44 38zM100 150c-14-10-34-10-46 0M100 170c12-12 30-14 44-6M96 60c-8-18-2-36 12-46 10 16 6 34-12 46z"/></svg>';
 
   // klein hulpje om elementen te maken; tekst wordt altijd veilig als tekst gezet
@@ -56,9 +49,9 @@
           h('a', { class: 'btn', href: '#/gedichten' }, T.lees)),
         plate(hero && hero.src, T.tekeningVan + S.naam)),
       h('section', { class: 'featured' }, label(T.uit + poemBySlug(m.slug).titel[0]),
-        h('blockquote', { class: 'serif', lang: 'es' }, m.o.replace(/ \/ /g, '\n'), metNL() && h('i', { lang: T.html }, (T.motto || m.nl).replace(/ \/ /g, '\n'))),
+        h('blockquote', { class: 'serif', lang: 'es' }, m.o.replace(/ \/ /g, '\n'), metNL() && h('i', { lang: T.html }, m.nl.replace(/ \/ /g, '\n'))),
         h('a', { href: '#/gedicht/' + m.slug }, T.heleGedicht),
-        h('p', { class: 'mottocredit' }, T.mottoCredit)),
+        T.mottoCredit && h('p', { class: 'mottocredit' }, T.mottoCredit)),
       h('section', { class: 'rooms' },
         room('a', null, T.gedichten, T.gedichtenKamer(S.gedichten.length), '#/gedichten'),
         room('b', null, T.verhaal, T.verhaalKamer, '#/verhaal'),
@@ -91,7 +84,6 @@
     return h('div', { class: 'page' },
       head(null, T.gedichten),
       h('p', { class: 'vertaler' }, T.vertalerBlok),
-      T.enNoot && h('p', { class: 'hint taalnoot' }, T.enNoot),
       S.boeken.map(b => h('a', { class: 'boekkaart', href: '#/boek/' + b.slug },
         label(T.boek), h('b', { class: 'serif' }, b.titel[0]), boekSub(b) && h('i', { class: 'serif' }, boekSub(b)), h('span', {}, T.boekOpen + ' →'))),
       S.hoofdstukken.map(d => {
@@ -129,35 +121,32 @@
       layerBar, body,
       noot(g) && h('p', { class: 'credit' }, noot(g)),
       h('p', { class: 'credit' }, T.vertaling),
-      L === 'en' && enRegels(g) && h('p', { class: 'credit ai' }, T.aiCredit),
       h('nav', { class: 'pn', 'aria-label': T.pnAria },
         prev && h('a', { href: '#/gedicht/' + prev.slug + staart }, label(T.vorige), h('b', {}, prev.titel[0])),
         next && h('a', { href: '#/gedicht/' + next.slug + staart }, label(T.volgende), h('b', {}, next.titel[0]))));
   }
   function lezen(g) {
-    const en = L === 'en' && enRegels(g), kolom = h('div', {});
-    const bouw = (tweede, view) => {
-      const naam2 = tweede === 'en' ? T.engels : T.nederlands;
+    const kolom = h('div', {});
+    const bouw = view => {
+      const naam2 = T.nederlands;
       const verse = h('div', { class: 'verse', 'data-view': view },
         h('div', { class: 'heads' }, h('span', { class: 'o' }, label(T.spaans)), h('span', { class: 'nl' }, label(naam2))),
         g.strofen.map((st, i) => h('div', { class: 'stanza' }, st.map(([o, nl], j) =>
-          h('div', { class: 'row' }, h('span', { class: 'o', lang: 'es' }, o), h('span', { class: 'nl', lang: tweede }, tweede === 'en' ? ((en[i] || [])[j] || '') : nl))))));
+          h('div', { class: 'row' }, h('span', { class: 'o', lang: 'es' }, o), h('span', { class: 'nl', lang: 'nl' }, nl))))));
       const btns = [['beide', T.naast], ['o', T.spaans], ['nl', naam2]].map(([v, t]) =>
         h('button', { class: 'pill quiet' + (v === view ? ' on' : ''), onclick: e => {
           verse.dataset.view = v; btns.forEach(b => b.classList.toggle('on', b === e.currentTarget));
         } }, t));
-      const wissel = en && h('button', { class: 'pill quiet wissel', onclick: () => bouw(tweede === 'en' ? 'nl' : 'en', verse.dataset.view) }, tweede === 'en' ? T.toonNL : T.toonEN);
-      kolom.replaceChildren(...[h('div', { class: 'views' }, btns, wissel), verse,
-        tweede === 'en' && h('p', { class: 'hint ainoot' }, T.aiNoot)].filter(Boolean));
+      kolom.replaceChildren(h('div', { class: 'views' }, btns), verse);
     };
-    bouw(en ? 'en' : 'nl', T.standaardWeergave);
+    bouw(T.standaardWeergave);
     return h('div', { class: 'poemgrid' }, kolom,
       g.tekening && h('aside', { class: 'aside' }, plate(g.tekening, T.tekeningVan + S.naam), h('p', { class: 'hint' }, T.tekeningHand)));
   }
   function erachter(g) {
-    const tweede = L === 'nl' ? g.verhaal[1] : L === 'en' ? T.erachter[g.slug] : '';
+    const tweede = L === 'es' ? '' : g.verhaal[1];
     return h('div', { class: 'panel erachter' }, label(T.zijVertelt),
-      h('p', { class: 'serif', lang: 'es' }, g.verhaal[0]), tweede && h('p', { class: 'nl', lang: T.html }, tweede));
+      h('p', { class: 'serif', lang: 'es' }, g.verhaal[0]), tweede && h('p', { class: 'nl', lang: 'nl' }, tweede));
   }
   function luisteren(g) {
     return h('div', { class: 'panel' },
@@ -236,7 +225,7 @@
       const si = g.strofen.indexOf(st);
       for (const [j, [o, nl]] of st.entries()) {
         if (run !== filmRun) return;
-        F.lines.append(h('p', { lang: 'es' }, o, metNL() && h('i', { lang: T.html }, tweedeRegel(g, si, j, nl))));
+        F.lines.append(h('p', { lang: 'es' }, o, metNL() && h('i', { lang: 'nl' }, nl)));
         await wait(calm ? 2200 : 3000);
       }
       await wait(1800);
