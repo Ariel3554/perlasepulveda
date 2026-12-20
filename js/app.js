@@ -67,28 +67,48 @@
   }
   const room = (c, k, t, p, href) => h('a', { class: 'room ' + c, href }, label(k), h('div', {}, h('h3', {}, t), h('p', {}, p)));
 
+  const regel = (g, nr, href) => h('a', { href },
+    label(String(nr).padStart(2, '0')),
+    h('span', { class: 't' }, g.titel[0]),
+    h('span', { class: 'n' }, sub(g)),
+    h('span', { class: 'marks' }, g.verhaal && h('span', { class: 'mark' }, T.mVerhaal), g.audio && h('span', { class: 'mark' }, T.mStem), g.film && h('span', { class: 'mark' }, T.mFilm)));
+
+  /* een gedrukt boek, in zijn eigen volgorde; de gedichten onthouden dat je uit het boek komt */
+  const boekBySlug = s => S.boeken.find(b => b.slug === s);
+  const boekSub = b => L === 'nl' ? b.titel[1] : (T.boekTitel || {})[b.slug] || '';
+  function boek(slug) {
+    const b = boekBySlug(slug);
+    if (!b) return gedichten();
+    return h('div', { class: 'page' },
+      h('a', { class: 'label', href: '#/gedichten' }, T.terug),
+      head(T.boek, b.titel[0], [boekSub(b), T.boekSub(b.gedichten.length)].filter(Boolean).join('. ')),
+      h('div', { class: 'index' }, b.gedichten.map((s, i) => regel(poemBySlug(s), i + 1, '#/gedicht/' + s + '/' + b.slug))),
+      h('p', { class: 'credit' }, T.vertalingUit));
+  }
+
   function gedichten() {
     return h('div', { class: 'page' },
       head(T.schrijftafel, T.gedichten, T.gedichtenSub),
       h('p', { class: 'vertaler' }, T.vertalerBlok),
       T.enNoot && h('p', { class: 'hint taalnoot' }, T.enNoot),
+      S.boeken.map(b => h('a', { class: 'boekkaart', href: '#/boek/' + b.slug },
+        label(T.boek), h('b', { class: 'serif' }, b.titel[0]), boekSub(b) && h('i', { class: 'serif' }, boekSub(b)), h('span', {}, T.boekOpen + ' →'))),
       S.hoofdstukken.map(d => {
         const lijst = S.gedichten.filter(g => g.deel === d);
         return lijst.length && h('section', { class: 'deel' }, h('h2', {}, hfd(d)),
           h('div', { class: 'index' }, lijst.map(g =>
-            h('a', { href: '#/gedicht/' + g.slug },
-              label(String(S.gedichten.indexOf(g) + 1).padStart(2, '0')),
-              h('span', { class: 't' }, g.titel[0]),
-              h('span', { class: 'n' }, sub(g)),
-              h('span', { class: 'marks' }, g.verhaal && h('span', { class: 'mark' }, T.mVerhaal), g.audio && h('span', { class: 'mark' }, T.mStem), g.film && h('span', { class: 'mark' }, T.mFilm))))));
+            regel(g, S.gedichten.indexOf(g) + 1, '#/gedicht/' + g.slug))));
       }),
       h('p', { class: 'credit' }, T.vertalingUit));
   }
 
-  function gedicht(slug) {
+  function gedicht(slug, uitBoek) {
     const g = poemBySlug(slug);
     if (!g) return h('div', { class: 'page' }, head(T.nietGevonden, T.bestaatNiet), h('a', { class: 'btn', href: '#/gedichten' }, T.alle));
-    const i = S.gedichten.indexOf(g), prev = S.gedichten[i - 1], next = S.gedichten[i + 1];
+    const b = boekBySlug(uitBoek), inBoek = b && b.gedichten.includes(slug) ? b : null;
+    const reeks = inBoek ? inBoek.gedichten.map(poemBySlug) : S.gedichten, staart = inBoek ? '/' + inBoek.slug : '';
+    const i = reeks.indexOf(g), prev = reeks[i - 1], next = reeks[i + 1], eigenBoek = S.boeken.find(b => b.gedichten.includes(slug));
+    const herkomst = label([g.bundel && T.bundel(g.bundel), g.jaar].filter(Boolean).join(' · '));
     const body = h('div', {});
     const tabs = { lezen: T.tLezen, ...(g.verhaal ? { verhaal: T.tErachter } : {}), ...(g.audio ? { luisteren: T.tLuisteren } : {}), ...(g.handschrift ? { handschrift: T.tHandschrift } : {}) };
     const pills = {};
@@ -102,16 +122,16 @@
     show('lezen');
     return h('div', { class: 'page' },
       h('div', { class: 'poemhead' },
-        h('div', {}, h('a', { class: 'label', href: '#/gedichten' }, T.terug),
+        h('div', {}, h('a', { class: 'label', href: inBoek ? '#/boek/' + inBoek.slug : '#/gedichten' }, inBoek ? T.boekTerug : T.terug),
           h('h1', {}, g.titel[0], sub(g) && h('small', {}, sub(g)))),
-        label([g.bundel && T.bundel(g.bundel), g.jaar].filter(Boolean).join(' · '))),
+        eigenBoek ? h('a', { class: 'herkomst', href: '#/boek/' + eigenBoek.slug, title: T.naarBoek }, herkomst) : herkomst),
       layerBar, body,
       noot(g) && h('p', { class: 'credit' }, noot(g)),
       h('p', { class: 'credit' }, T.vertaling),
       L === 'en' && enRegels(g) && h('p', { class: 'credit ai' }, T.aiCredit),
       h('nav', { class: 'pn', 'aria-label': T.pnAria },
-        prev && h('a', { href: '#/gedicht/' + prev.slug }, label(T.vorige), h('b', {}, prev.titel[0])),
-        next && h('a', { href: '#/gedicht/' + next.slug }, label(T.volgende), h('b', {}, next.titel[0]))));
+        prev && h('a', { href: '#/gedicht/' + prev.slug + staart }, label(T.vorige), h('b', {}, prev.titel[0])),
+        next && h('a', { href: '#/gedicht/' + next.slug + staart }, label(T.volgende), h('b', {}, next.titel[0]))));
   }
   function lezen(g) {
     const en = L === 'en' && enRegels(g), kolom = h('div', {});
@@ -237,13 +257,13 @@
   function render() {
     closeFilm();
     const lb = document.getElementById('lightbox'); lb.hidden = true; lb.replaceChildren();
-    const [, a = '', b] = location.hash.replace(/^#/, '').split('/');
-    const view = a === 'gedicht' ? gedicht(decodeURIComponent(b || '')) : (routes[a] || home)();
+    const [, a = '', b, c] = location.hash.replace(/^#/, '').split('/');
+    const view = a === 'gedicht' ? gedicht(decodeURIComponent(b || ''), c) : a === 'boek' ? boek(b) : (routes[a] || home)();
     main.replaceChildren(view);
-    const section = a === 'gedicht' ? 'gedichten' : a;
+    const section = a === 'gedicht' || a === 'boek' ? 'gedichten' : a;
     document.querySelectorAll('.top nav a').forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#/' + section));
     const titles = { gedichten: T.gedichten, verhaal: T.verhaal, tekeningen: T.beeldend, voordrachten: T.voordrachten, verbeeld: T.verbeeld };
-    const g = a === 'gedicht' && poemBySlug(b);
+    const g = a === 'gedicht' ? poemBySlug(b) : a === 'boek' && boekBySlug(b);
     document.title = [g ? g.titel[0] : titles[a], S.naam].filter(Boolean).join(' — ') + (g || titles[a] ? '' : ' — ' + T.titelStart);
     scrollTo(0, 0);
   }

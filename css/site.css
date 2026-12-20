@@ -229,3 +229,11 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .credit.ai{margin-top:8px}
 .views .wissel{margin-left:auto;border-style:dashed}
 .foot{flex-wrap:wrap;gap:8px 24px}
+
+/* boek: ingang op de gedichtenpagina en link bij een gedicht */
+.boekkaart{display:grid;gap:8px;margin:36px 0 12px;padding:28px 30px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);text-decoration:none;color:inherit;transition:border-color .2s}
+.boekkaart:hover,.boekkaart:focus-visible{border-color:currentColor}
+.boekkaart b{font-size:clamp(26px,4vw,36px);font-weight:400;line-height:1.1}
+.boekkaart i{font-size:19px;opacity:.7}
+.boekkaart>span:last-child{font-size:14px;margin-top:8px}
+a.herkomst{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}

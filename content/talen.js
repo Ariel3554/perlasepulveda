@@ -14,6 +14,7 @@
     podium: 'Het podium', voordrachten: 'Voordrachten', voordrachtenSub: 'Zij leest zelf voor.',
     droom: 'De droomkamer', verbeeld: 'Verbeeld', verbeeldKamer: 'Gedichten als film.',
     verbeeldSub: 'Gedichten als korte film. De beelden zijn met AI gemaakt; de woorden en de stem zijn van haar.',
+    boek: 'Het boek', boekTerug: '← Gedichten voor Lautaro', boekSub: n => 'Uitgeverij 5≠5, 2003. ' + n + ' gedichten, in de volgorde van het boek.', boekOpen: 'Lees het boek in zijn eigen volgorde', naarBoek: 'Bekijk dit boek',
     gedichtenSub: 'In het Spaans geschreven, in het Nederlands vertaald. Geordend als een leven.',
     mVerhaal: 'Verhaal', mStem: 'Stem', mFilm: 'Film',
     vertalingUit: 'Vertaling uit het Spaans: ' + VERT, vertaling: 'Vertaling: ' + VERT,
@@ -49,6 +50,7 @@
     podium: 'El escenario', voordrachten: 'Lecturas', voordrachtenSub: 'Ella misma lee sus poemas.',
     droom: 'El cuarto de los sueños', verbeeld: 'En imágenes', verbeeldKamer: 'Poemas como película.',
     verbeeldSub: 'Poemas como cortometraje. Las imágenes fueron creadas con IA; las palabras y la voz son de ella.',
+    boek: 'El libro', boekTerug: '← Poemas para Lautaro', boekSub: n => 'Editorial 5≠5, 2003. ' + n + ' poemas, en el orden del libro.', boekOpen: 'Leer el libro en su propio orden', naarBoek: 'Ver este libro',
     gedichtenSub: 'Escritos en español, traducidos al neerlandés. Ordenados como una vida.',
     mVerhaal: 'Historia', mStem: 'Voz', mFilm: 'Película',
     vertalingUit: 'Traducción al neerlandés: ' + VERT, vertaling: 'Traducción al neerlandés: ' + VERT,
@@ -70,7 +72,7 @@
     bundel: b => b.replace(' / Onontkoombaar', ''),
     hoofdstuk: { 'Opening': 'Apertura', 'Chili': 'Chile', 'Ballingschap': 'Exilio', 'Moeder': 'Madre', 'Liefde': 'Amor', 'Verlies': 'Pérdida', 'De wereld': 'El mundo', 'Muziek en woorden': 'Música y palabras', 'Laat licht': 'Luz tardía', 'Slot': 'Cierre' },
     noot: {
-      'ayer-puente-de-hoy': 'En la traducción neerlandesa del archivo de origen falta una parte del tercer verso.',
+      'nada-anunciaba-el-arribo-de-tu-fuego': 'Premiado en el concurso internacional Poetry Park, Rotterdam, 1993. — Violeta Parra, chilena (1917 – 1967): recopiladora infatigable del folklore nacional, intérprete genial y creadora original de músicas y letras.',
     },
     levensverhaal: [
       { jaar: 'Yumbel', titel: 'Una infancia en Chile', tekst: 'En sus poemas vuelve a Yumbel y a Chillán: el juego de pisarse las sombras con sus hermanos en marzo, desmalezar viñas, la ronda. Escribe que de niña tartamudeaba, y que todo lo que no dijo se almacenó en «la caja de la memoria».' },
@@ -92,6 +94,7 @@
     podium: 'The stage', voordrachten: 'Readings', voordrachtenSub: 'She reads her own poems.',
     droom: 'The dream room', verbeeld: 'In images', verbeeldKamer: 'Poems as film.',
     verbeeldSub: 'Poems as short films. The images were made with AI; the words and the voice are hers.',
+    boekTitel: { 'poemas-para-lautaro': 'Poems for Lautaro' }, boek: 'The book', boekTerug: '← Poemas para Lautaro', boekSub: n => 'Published by 5≠5, 2003. ' + n + ' poems, in the order of the book.', boekOpen: 'Read the book in its own order', naarBoek: 'View this book',
     gedichtenSub: 'Written in Spanish, translated into Dutch. Arranged like a life.',
     vertalerBlok: 'The Dutch translations are by Mariolein Sabarte Belacortu, literary translator of Spanish-language literature. Translating poetry is an art in itself; this site exists thanks in part to her work.',
     enNoot: 'The English versions on this site are working translations made with AI (Claude). They follow the Spanish line by line to help you read the original. They are not literary translations and have not been reviewed by a translator.',
@@ -120,7 +123,7 @@
     noot: {
       'carmen-demuleo': 'Trumao: dry, dark earth. Trarilonco: headband with silver ornaments.',
       'aspiraciones-colectivas': 'Boldo: a tree whose leaves have medicinal properties.',
-      'ayer-puente-de-hoy': 'In the source file, part of the third line is missing from the Dutch translation.',
+      'nada-anunciaba-el-arribo-de-tu-fuego': 'Awarded in the international Poetry Park competition, Rotterdam, 1993. — Violeta Parra, Chilean (1917 – 1967): tireless collector of the national folklore, brilliant performer and original creator of music and lyrics.',
     },
     levensverhaal: [
       { jaar: 'Yumbel', titel: 'A childhood in Chile', tekst: 'In her poems she returns to Yumbel and Chillán: stepping on each other’s shadows with her brothers and sisters in March, weeding the vineyards, the ring song. She writes that as a girl she stuttered, and that everything she did not say was stored in “la caja de la memoria”, the box of memory.' },
@@ -144,6 +147,7 @@
       'concierto-al-aire-libre': 'Open-Air Concert', 'monologo-en-viena': 'Monologue in Vienna', 'santo-padre': 'Holy Father',
       'concierto-n-5-emperor': 'Concerto No. 5 ‘Emperor’ – Zimerman', 'musica': 'Music', 'tiempo-tan-esperado': 'The Long-Awaited Time', 'adorno': 'Ornament',
       'amsterdam': 'Amsterdam', 'atardecer-van-gogh': 'Sunset', 'caminando': 'Walking', 'casa-del-tiempo': 'House of Time', 'el-viaje': 'The Journey', 'ultima-sombra': 'Last Shadow',
+      'expresionismo-en-la-direccion-del-tiempo': 'Expressionism in the Direction of Time', 'cerca-de-todo': 'Close to Everything', 'tormenta': 'Storm', 'apagadas-temperaturas': 'Extinguished Temperatures', 'hiel-y-miel': 'Gall and Honey', 'colores-en-la-cortina': 'Colours in the Curtain', 'bochornos': 'Sultry Heat', 'esta-noche': 'Tonight', 'piedras-del-eden': 'Stones of Eden', 'simplemente-feliz': 'Simply Happy', 'la-ginebra': 'Dutch Gin', 'invierno-masculino': 'Masculine Winter', 'carioca': 'Carioca (Card Game)', 'menu-de-la-bella-durmiente': 'Sleeping Beauty’s Menu, or Omen in a Dream', 'a-menudo': 'Often', 'ninos-con-cantos-aereos': 'Children with Songs of Air', 'juguete-para-el-rincon': 'Toy for the Corner', 'silencio': 'Silence', 'nada-anunciaba-el-arribo-de-tu-fuego': 'Nothing Announced the Arrival of Your Fire',
     },
     // "Het verhaal erachter": haar eigen toelichting, hier vertaald uit haar Spaans
     erachter: {
