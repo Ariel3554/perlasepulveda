@@ -141,7 +141,7 @@
     };
     bouw(T.standaardWeergave);
     return h('div', { class: 'poemgrid' }, kolom,
-      g.tekening && h('aside', { class: 'aside' }, plate(g.tekening, T.tekeningVan + S.naam), h('p', { class: 'hint' }, T.tekeningHand)));
+      g.tekening && h('aside', { class: 'aside' }, plate(g.tekening, T.tekeningVan + S.naam)));
   }
   function erachter(g) {
     const tweede = L === 'es' ? '' : g.verhaal[1];
