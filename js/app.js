@@ -172,6 +172,9 @@
   function verhaal() {
     const hoofdstukken = (T.levensverhaal || S.verhaal).map((c, i) => ({ ...c, foto: S.verhaal[i] && S.verhaal[i].foto }));
     return h('div', { class: 'page' }, head(T.gang, T.verhaal),
+      S.portret && h('figure', { class: 'portret' },
+        h('img', { src: S.portret, alt: T.portretVan + S.naam, width: 1080, height: 1443 }),
+        h('figcaption', { class: 'hint' }, T.portretBij)),
       hoofdstukken.map(c => h('article', { class: 'chapter' },
         h('div', { class: 'yr' }, c.jaar),
         h('div', {}, h('h2', {}, c.titel), h('p', {}, c.tekst)),
