@@ -28,9 +28,39 @@
   const label = t => h('span', { class: 'label' }, t);
   function plate(src, alt, empty, cls) {
     const p = h('div', { class: 'plate ' + (cls || '') });
-    if (src) { p.append(h('img', { src, alt: alt || '', loading: 'lazy' })); if (/\.webp$/.test(src)) p.classList.add('lijn'); }
+    if (src) { const img = h('img', { src, alt: alt || '', loading: 'lazy' }); p.append(img); if (/\.webp$/.test(src)) p.classList.add('lijn'); leven(p, img, src); }
     else { p.innerHTML = SPRIG; p.append(label(empty || '')); }
     return p;
+  }
+  /* ───── levende tekeningen: bij hoveren (of tikken) beweegt de tekening ───── */
+  const LEVEND = window.LEVEND || {}, stil = matchMedia('(prefers-reduced-motion: reduce)').matches, tik = matchMedia('(hover: none)');
+  function leven(box, img, src) {
+    const m = /tekeningen\/tek-(\d+)\.webp$/.exec(src || ''), d = m && LEVEND[+m[1]];
+    if (!d || stil) return;
+    const [fam, fx, fy, fw, fh] = d;
+    let laag, v;
+    box.classList.add('leeft');
+    const aan = () => {
+      if (!img.naturalWidth) return;
+      // waar staat de tekening echt (object-fit: contain), gemeten binnen het vak
+      const b = box.getBoundingClientRect(), r = img.getBoundingClientRect(), k = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
+      const w = img.naturalWidth * k, hh = img.naturalHeight * k;
+      if (!laag) {
+        v = h('video', { muted: true, loop: true, playsinline: true, preload: 'auto', 'aria-hidden': 'true' });
+        v.muted = true; v.src = 'media/levend/tek-' + m[1] + '.mp4';
+        Object.assign(v.style, { width: 100 / fw + '%', height: 100 / fh + '%', left: -fx / fw * 100 + '%', top: -fy / fh * 100 + '%' });
+        laag = h('span', { class: 'leef', 'aria-hidden': 'true' }, v);
+        box.append(laag);
+      }
+      Object.assign(laag.style, { left: r.left - b.left + (r.width - w) / 2 + 'px', top: r.top - b.top + (r.height - hh) / 2 + 'px', width: w + 'px', height: hh + 'px' });
+      v.currentTime = 0; const p = v.play(); p && p.catch(() => {});
+      box.classList.add('aan');
+    };
+    const uit = () => { box.classList.remove('aan'); if (v) setTimeout(() => !box.classList.contains('aan') && v.pause(), 450); };
+    box.addEventListener('mouseenter', () => !tik.matches && aan());
+    box.addEventListener('mouseleave', uit);
+    // op de telefoon: in de galerij opent een tik de grote weergave, elders zet een tik de beweging aan of uit
+    box.addEventListener('click', e => { if (!tik.matches || box.closest('.gallery, a')) return; e.preventDefault(); e.stopPropagation(); box.classList.contains('aan') ? uit() : aan(); });
   }
   const head = (kicker, title, sub) => h('div', { class: 'pagehead' }, kicker && label(kicker), h('h1', {}, title), sub && h('p', {}, sub));
   const cursief = s => s.split('*').map((d, i) => i % 2 ? h('i', {}, d) : d); // *titel* wordt cursief
@@ -40,18 +70,36 @@
 
   /* ───── pagina's ───── */
   function home() {
-    const m = S.motto, hero = S.tekeningen[0];
+    const m = S.motto, mg = poemBySlug(m.slug);
+    // gedicht van de dag: elke dag een ander, voor iedereen hetzelfde
+    const dag = Math.floor(Date.now() / 864e5), keuze = S.gedichten.filter(g => g.slug !== m.slug && g.o);
+    const vg = keuze[dag % keuze.length];
+    const strofe = t => (t || '').trim().split(/\n\s*\n/)[0].split('\n').slice(0, 7).join('\n');
+    // een strook tekeningen die ook per dag verschuift
+    const n = S.tekeningen.length, strook = Array.from({ length: Math.min(6, n) }, (_, i) => S.tekeningen[(dag * 5 + i * 7) % n]);
+    const pollen = Array.from({ length: 18 }, (_, i) => h('span', { style:
+      `left:${(i * 37 + 11) % 100}%;top:${(i * 53 + 7) % 100}%;--d:${14 + (i * 7) % 13}s;--w:${-((i * 3) % 14)}s;--s:${3 + (i % 4) * 2}px` }));
     return h('div', {},
-      h('section', { class: 'hero' },
-        h('div', {}, label(T.kicker),
-          h('h1', { class: 'serif' }, S.naam),
-          h('p', { class: 'lede serif' }, T.ondertitel),
-          h('a', { class: 'btn', href: '#/gedichten' }, T.lees)),
-        plate(hero && hero.src, T.tekeningVan + S.naam)),
-      h('section', { class: 'featured' }, label(T.uit + poemBySlug(m.slug).titel[0]),
-        h('blockquote', { class: 'serif', lang: 'es' }, m.o.replace(/ \/ /g, '\n'), metNL() && h('i', { lang: T.html }, m.nl.replace(/ \/ /g, '\n'))),
-        h('a', { href: '#/gedicht/' + m.slug }, T.heleGedicht),
-        T.mottoCredit && h('p', { class: 'mottocredit' }, T.mottoCredit)),
+      h('section', { class: 'hero polen' },
+        h('div', { class: 'pollen', 'aria-hidden': 'true' }, pollen),
+        h('h1', { class: 'sr' }, S.naam),
+        h('figure', { class: 'motto' },
+          h('blockquote', { class: 'serif', lang: 'es' }, m.o.split(' / ').map((r, i) => h('span', { style: `--i:${i}` }, r))),
+          metNL() && h('p', { class: 'serif vert', lang: 'nl' }, m.nl.split(' / ').join(' / ')),
+          h('figcaption', {}, h('a', { href: '#/gedicht/' + m.slug }, T.uit, h('i', {}, mg.titel[0])),
+            T.mottoCredit && h('span', {}, T.mottoCredit))),
+        h('div', { class: 'heroart' }, plate('media/tekeningen/tek-28.webp', T.tekeningVan + S.naam)),
+        h('div', { class: 'herofoot' }, h('p', { class: 'serif' }, T.ondertitel), h('a', { class: 'btn', href: '#/gedichten' }, T.lees))),
+      vg && h('section', { class: 'vandaag' + (vg.tekening ? '' : ' zonder') },
+        h('div', {}, label(T.vandaag), h('h2', { class: 'serif' }, vg.titel[0]), sub(vg) && h('p', { class: 'serif sub' }, sub(vg)),
+          h('a', { class: 'btn licht', href: '#/gedicht/' + vg.slug }, T.heleGedicht)),
+        h('div', { class: 'strofen' },
+          h('p', { class: 'serif', lang: 'es' }, strofe(vg.o)),
+          metNL() && vg.nl && h('p', { class: 'serif nl', lang: 'nl' }, strofe(vg.nl))),
+        vg.tekening && h('div', { class: 'vtek' }, plate(vg.tekening, ''))),
+      h('section', { class: 'strook' },
+        h('div', { class: 'strookhead' }, h('h2', { class: 'serif' }, T.beeldend), h('a', { href: '#/tekeningen' }, T.alleWerk)),
+        h('div', { class: 'strookrij' }, strook.map(t => h('a', { href: '#/tekeningen', 'aria-label': T.beeldend }, plate(t.src, T.tekeningVan + S.naam))))),
       h('section', { class: 'rooms' },
         room('a', null, T.gedichten, T.gedichtenKamer(S.gedichten.length), '#/gedichten'),
         room('b', null, T.verhaal, T.verhaalKamer, '#/verhaal'),
@@ -178,12 +226,20 @@
     return h('div', { class: 'page' }, head(null, T.beeldend, T.klik),
       h('section', { class: 'deel' }, h('h2', {}, T.schilderijen), zaal(S.schilderijen, 'schilderijen', true)),
       h('section', { class: 'deel' }, h('h2', {}, T.tekeningen),
-        h('p', { class: 'hint' }, T.lijnHint), zaal(S.tekeningen, 'lijnen', false)));
+        h('p', { class: 'hint' }, T.lijnHint),
+        h('p', { class: 'hint ai' }, T.levendAI),
+        zaal(S.tekeningen, 'lijnen', false)));
+  }
+  function groot(t) {
+    const img = h('img', { src: t.src, alt: werkTitel(t) }), box = h('div', { class: 'groot' }, img);
+    leven(box, img, t.src);
+    if (box.classList.contains('leeft')) box.append(h('p', { class: 'tikhint' }, tik.matches ? T.tikLeven : T.muisLeven));
+    return box;
   }
   function lightbox(t) {
     const lb = document.getElementById('lightbox'), close = () => { lb.hidden = true; lb.replaceChildren(); };
     lb.replaceChildren(h('button', { class: 'x', onclick: close }, T.sluiten),
-      h('figure', {}, t.src ? h('img', { src: t.src, alt: werkTitel(t) }) : plate('', ''),
+      h('figure', {}, t.src ? groot(t) : plate('', ''),
         h('figcaption', {}, t.lijn ? '' : [t.titel, t.techniek, t.jaar].filter(Boolean).join(' — '))));
     lb.onclick = e => { if (e.target === lb) close(); };
     lb.hidden = false; lb.querySelector('.x').focus();
