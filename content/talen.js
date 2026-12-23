@@ -134,5 +134,5 @@
     // "Het verhaal erachter": haar eigen toelichting, hier vertaald uit haar Spaans
   };
 
-  window.TALEN = { nl, es, en };
+  window.TALEN = { es, nl, en };
 })();

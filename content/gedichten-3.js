@@ -1509,11 +1509,11 @@ veranderde zij langzaam in een schone dienster` }),
   /* Volgorde: als een leven. Wat hier niet in staat, komt achteraan in zijn hoofdstuk. */
   const S = window.SITE;
   S.hoofdstukken = ['Opening', 'Chili', '1970 – 1973', 'Ballingschap', 'Moeder', 'Liefde', 'Verlies', 'De wereld', 'Muziek en woorden', 'Laat licht', 'Slot'];
-  const deel = { 'santiago-73': '1970 – 1973', 'tango-en-el-vondelpark': 'Liefde', 'amsterdam': 'Laat licht', 'musica': 'Muziek en woorden' };
+  const deel = { 'tango-en-el-vondelpark': 'Liefde', 'amsterdam': 'Laat licht', 'musica': 'Muziek en woorden' };
   S.gedichten.forEach(g => { if (deel[g.slug]) g.deel = deel[g.slug]; });
   const orde = ['escribo',
     'el-sol-holandes', 'desmalezar-vinas', 'carmen-demuleo', 'ayer', 'que-nunca',
-    'aspiraciones-colectivas', 'santiago-73', 'fantasmas',
+    'aspiraciones-colectivas', 'fantasmas',
     'en-la-nevera-del-exilio', 'no-logro-concentrarme', 'conservando-calor-para-el-calor', 'esbozando-suenos', 'ayer-puente-de-hoy', 'vestida-de-campana', 'desde-holanda', '09-15-hora-de-salida', 'modo-holandes', 'kilos-de-rutina', 'cerca-de-todo', 'nada-anunciaba-el-arribo-de-tu-fuego',
     'el-dia-te-llama-rodeado-de-ninos', 'al-dejar-nacer-la-vida', 'octubre', 'polycolour-brillance', 'hoy',
     'azul', 'ahora', 'inmensidad-blanda', 'apasionando-al-mundo', 'bochornos', 'esta-noche', 'invierno-masculino', 'carioca', 'cielo-nuestro', 'tango-en-el-vondelpark', 'inti-y-yo',

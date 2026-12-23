@@ -1,10 +1,10 @@
 (() => {
   const S = window.SITE, main = document.getElementById('main');
-  /* ───── taal: Nederlands, Spaans of Engels ───── */
+  /* ───── taal: altijd Spaans, tenzij de bezoeker zelf een andere taal koos ───── */
   const TALEN = window.TALEN;
-  let L = 'nl';
+  let L = 'es';
   try { L = localStorage.getItem('taal') || ''; } catch (e) { L = ''; }
-  if (!TALEN[L]) { const n = (navigator.language || 'nl').slice(0, 2).toLowerCase(); L = n === 'es' ? 'es' : n === 'nl' ? 'nl' : 'en'; }
+  if (!TALEN[L]) L = 'es';
   let T = TALEN[L];
   const sub = g => L === 'es' ? '' : g.titel[1];            // ondertitel bij een gedicht
   const noot = g => L === 'nl' ? g.noot : T.noot[g.slug];

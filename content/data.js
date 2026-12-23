@@ -143,44 +143,6 @@ in een noodzakelijke tekening
 en de Nederlandse zon te omhelzen
 in de poëzie` }),
 
-      G({ slug: 'santiago-73', titel: ['Santiago 73', 'Santiago 73'], deel: '1973', bundel: B1,
-        o: `KLM
-ambiciona distancia
-ya deja de ser punto
-atropellado mis ojos
-se nublan en otra despedida
-vacío se ciñe mi pecho
-
-de regreso a casa
-las esquinas tienen miedo
-el afecto es flagelado
-en cada cuadra
-
-subo al avión
-en cada paso
-el corazón desesperado
-me indica
-que estoy equivocada
-de lugar`,
-        nl: `KLM
-verlangen naar afstand
-niet langer een punt
-van botsing mijn ogen
-worden wazig bij een ander afscheid
-leeg omgordt zich mijn borst
-
-terug naar huis
-de straathoeken zijn angstig
-de affectie wordt gegeseld
-in elk huizenblok
-
-bij elke stap
-stap ik in het vliegtuig
-mijn wanhopige hart
-geeft het aan
-ik ben op de verkeerde
-plaats` }),
-
       G({ slug: 'en-la-nevera-del-exilio', titel: ['En la nevera del exilio', 'In de koelkast van de ballingschap'], deel: 'Ballingschap', bundel: B1,
         o: `rayos tenues del sol
 sacuden mi vestido interior
