@@ -326,3 +326,17 @@ a.herkomst{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px
 .levenduitleg .ai{font-size:13px;margin-top:10px}
 .leef{-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
 .hint.ai{font-size:13px;color:var(--soft);max-width:44em;margin:-4px 0 30px}
+
+/* ── Engelse contexttekst: bewust geen gedichtvorm ── */
+.pill.quiet.context{border-style:dashed}
+.waarschuwing{border:1px solid var(--accent);border-left-width:5px;background:var(--paper2);padding:18px 22px;margin-bottom:30px;max-width:46em}
+.waarschuwing strong{font-weight:500;font-size:17px;line-height:1.4;color:var(--accent)}
+.waarschuwing p{margin:8px 0 0;font-size:14.5px;line-height:1.6}
+.crij{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+.crij.kop{margin-bottom:14px}
+.cstrofe{margin-bottom:1.6em}
+.co{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(20px,1.8vw,26px);line-height:1.6}
+.cen{font-size:14px;line-height:1.5;color:var(--soft);align-self:center}
+.cslot{border-top:1px solid var(--accent);padding-top:12px;font-size:13.5px;color:var(--accent);max-width:46em}
+.contextlijst{max-width:62ch;margin-top:14px;font-size:14px;color:var(--soft)}
+@media(max-width:760px){.crij{grid-template-columns:1fr;gap:0;margin-bottom:.5em}.crij.kop{display:none}}

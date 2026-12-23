@@ -132,6 +132,7 @@
     return h('div', { class: 'page' },
       head(null, T.gedichten),
       h('p', { class: 'vertaler' }, T.vertalerBlok),
+      T.context && h('p', { class: 'contextlijst' }, T.context.lijst),
       S.boeken.map(b => h('a', { class: 'boekkaart', href: '#/boek/' + b.slug },
         label(T.boek), h('b', { class: 'serif' }, b.titel[0]), boekSub(b) && h('i', { class: 'serif' }, boekSub(b)), h('span', {}, T.boekOpen + ' →'))),
       S.hoofdstukken.map(d => {
@@ -183,13 +184,27 @@
           h('div', { class: 'row' }, h('span', { class: 'o', lang: 'es' }, o), h('span', { class: 'nl', lang: 'nl' }, nl))))));
       const btns = [['beide', T.naast], ['o', T.spaans], ['nl', naam2]].map(([v, t]) =>
         h('button', { class: 'pill quiet' + (v === view ? ' on' : ''), onclick: e => {
-          verse.dataset.view = v; btns.forEach(b => b.classList.toggle('on', b === e.currentTarget));
+          toon(verse); verse.dataset.view = v; btns.forEach(b => b.classList.toggle('on', b === e.currentTarget));
         } }, t));
-      kolom.replaceChildren(h('div', { class: 'views' }, btns), verse);
+      const vak = h('div', {}, verse), toon = el => vak.replaceChildren(el);
+      if (T.context && (window.SITE_EN || {})[g.slug]) btns.push(h('button', { class: 'pill quiet context', onclick: e => {
+        toon(contextTekst(g)); btns.forEach(b => b.classList.toggle('on', b === e.currentTarget));
+      } }, T.context.knop));
+      kolom.replaceChildren(h('div', { class: 'views' }, btns), vak);
     };
     bouw(T.standaardWeergave);
     return h('div', { class: 'poemgrid' }, kolom,
       g.tekening && h('aside', { class: 'aside' }, plate(g.tekening, T.tekeningVan + S.naam)));
+  }
+  /* Engels alleen als leeshulp: nooit zonder waarschuwing, en vormgegeven als toelichting, niet als gedicht */
+  function contextTekst(g) {
+    const C = T.context, en = window.SITE_EN[g.slug].trim().split(/\n\s*\n/).map(s => s.split('\n').map(r => r.trim().replace(/^~$/, '')));
+    return h('div', { class: 'contexttekst' },
+      h('div', { class: 'waarschuwing', role: 'note' }, h('strong', {}, C.kop), h('p', {}, C.uitleg)),
+      h('div', { class: 'crij kop' }, h('span', {}, label(T.spaans)), h('span', {}, label(C.kolom))),
+      g.strofen.map((st, i) => h('div', { class: 'cstrofe' }, st.map(([o], j) =>
+        h('div', { class: 'crij' }, h('span', { class: 'co', lang: 'es' }, o), h('span', { class: 'cen', lang: 'en' }, (en[i] || [])[j] || ''))))),
+      h('p', { class: 'cslot' }, C.slot));
   }
   function erachter(g) {
     const tweede = L === 'es' ? '' : g.verhaal[1];
