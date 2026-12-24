@@ -158,9 +158,10 @@
       for (const k in pills) pills[k].classList.toggle('on', k === key), pills[k].setAttribute('aria-pressed', k === key);
       body.replaceChildren(key === 'lezen' ? lezen(g) : key === 'verhaal' ? erachter(g) : key === 'luisteren' ? luisteren(g) : handschrift(g));
     };
-    const layerBar = h('div', { class: 'layers' },
+    // de balk verschijnt alleen als er iets te kiezen valt (verhaal, stem, handschrift of film)
+    const layerBar = (Object.keys(tabs).length > 1 || g.film) && h('div', { class: 'layers' },
       Object.entries(tabs).map(([k, t]) => pills[k] = h('button', { class: 'pill', onclick: () => show(k) }, t)),
-      h('button', { class: 'pill night', onclick: () => film(g) }, g.film ? T.tFilm : T.tRegel));
+      g.film && h('button', { class: 'pill night', onclick: () => film(g) }, T.tFilm));
     show('lezen');
     return h('div', { class: 'page' },
       h('div', { class: 'poemhead' },
